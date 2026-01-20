@@ -1,0 +1,48 @@
+<div class="page">
+  <h1>Каталог</h1>
+
+  <mat-form-field appearance="outline" class="search">
+    <mat-label>Поиск</mat-label>
+    <input matInput [formControl]="searchControl" placeholder="Например: Leanne" />
+  </mat-form-field>
+
+  <ng-container *ngIf="vm$ | async as vm">
+    <div class="state" *ngIf="vm.loading">
+      <mat-spinner diameter="40"></mat-spinner>
+      <span>Загрузка...</span>
+    </div>
+
+    <div class="state error" *ngIf="!vm.loading && vm.error">
+      {{ vm.error }}
+    </div>
+
+    <table mat-table [dataSource]="vm.items" class="mat-elevation-z1" *ngIf="!vm.loading && !vm.error">
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>ID</th>
+        <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Название</th>
+        <td mat-cell *matCellDef="let row">{{ row.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="category">
+        <th mat-header-cell *matHeaderCellDef>Категория</th>
+        <td mat-cell *matCellDef="let row">{{ row.category }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef>Описание</th>
+        <td mat-cell *matCellDef="let row">{{ row.description }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+
+    <div class="state" *ngIf="!vm.loading && !vm.error && vm.items.length === 0">
+      Ничего не найдено
+    </div>
+  </ng-container>
+</div>
