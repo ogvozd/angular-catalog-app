@@ -1,32 +1,31 @@
-<ng-container *ngIf="vm$ | async as item; else notFound">
-  <div class="page">
-    <a class="back" routerLink="/catalog">← Назад в каталог</a>
+<div class="page" *ngIf="vm$ | async as vm">
+  <a class="back" routerLink="/catalog">← Назад в каталог</a>
 
-    <mat-card>
-      <mat-card-content>
-        <h2 style="margin: 0 0 12px 0;">{{ item.name }}</h2>
-
-        <p><b>ID:</b> {{ item.id }}</p>
-        <p><b>Категория:</b> {{ item.category }}</p>
-        <p><b>Описание:</b> {{ item.description }}</p>
-      </mat-card-content>
-
-      <mat-card-actions>
-        <button mat-raised-button routerLink="/catalog">Ок</button>
-      </mat-card-actions>
-    </mat-card>
+  <div class="state" *ngIf="vm.loading">
+    <mat-spinner diameter="28"></mat-spinner>
+    <span>Загрузка...</span>
   </div>
-</ng-container>
 
-<ng-template #notFound>
-  <div class="page">
-    <a class="back" routerLink="/catalog">← Назад в каталог</a>
+  <p class="error" *ngIf="vm.error">{{ vm.error }}</p>
 
-    <div class="state">
-      <mat-progress-spinner diameter="28" mode="indeterminate"></mat-progress-spinner>
-      <span>Загрузка / проверка…</span>
-    </div>
+  <ng-container *ngIf="!vm.loading && !vm.error">
+    <ng-container *ngIf="vm.item as item; else notFound">
+      <mat-card>
+        <mat-card-title>{{ item.name }}</mat-card-title>
+        <mat-card-content>
+          <p><b>ID:</b> {{ item.id }}</p>
+          <p><b>Категория:</b> {{ item.category }}</p>
+          <p><b>Описание:</b> {{ item.description }}</p>
+        </mat-card-content>
 
-    <p class="error">Элемент не найден</p>
-  </div>
-</ng-template>
+        <mat-card-actions>
+          <button mat-raised-button color="primary" routerLink="/catalog">Ок</button>
+        </mat-card-actions>
+      </mat-card>
+    </ng-container>
+
+    <ng-template #notFound>
+      <p class="error">Элемент не найден</p>
+    </ng-template>
+  </ng-container>
+</div>

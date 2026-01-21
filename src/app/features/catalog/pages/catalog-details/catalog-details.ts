@@ -4,9 +4,17 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { Observable, catchError, map, of, switchMap } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import { catchError, map, startWith, switchMap } from 'rxjs/operators';
+
 import { CatalogService } from '../../../../core/services/catalog.service';
 import { CatalogItem } from '../../../../core/models/catalog-item.model';
+
+type Vm = {
+  loading: boolean;
+  error: string | null;
+  item: CatalogItem | null;
+};
 
 @Component({
   selector: 'app-catalog-details',
@@ -22,8 +30,7 @@ import { CatalogItem } from '../../../../core/models/catalog-item.model';
   styleUrls: ['./catalog-details.css']
 })
 export class CatalogDetails {
-  // ВАЖНО: тут | null, потому что мы ниже можем вернуть null при ошибке/невалидном id
-  vm$!: Observable<CatalogItem | null>;
+  vm$: Observable<Vm>;
 
   constructor(
     private route: ActivatedRoute,
@@ -32,11 +39,14 @@ export class CatalogDetails {
     this.vm$ = this.route.paramMap.pipe(
       map((params) => Number(params.get('id'))),
       switchMap((id) => {
-        // если id не число или <= 0 — сразу not found
-        if (!Number.isFinite(id) || id <= 0) return of(null);
+        if (!id || Number.isNaN(id)) {
+          return of({ loading: false, error: null, item: null } as Vm);
+        }
 
         return this.catalogService.getItemById(id).pipe(
-          catchError(() => of(null))
+          map((item) => ({ loading: false, error: null, item } as Vm)),
+          startWith({ loading: true, error: null, item: null } as Vm),
+          catchError(() => of({ loading: false, error: 'Не удалось загрузить данные', item: null } as Vm))
         );
       })
     );
