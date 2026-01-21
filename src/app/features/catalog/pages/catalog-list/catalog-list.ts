@@ -1,3 +1,5 @@
+import { RouterLink } from '@angular/router';
+
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -23,6 +25,7 @@ type ViewModel = {
   imports: [
     CommonModule,
     ReactiveFormsModule,
+    RouterLink,
     MatTableModule,
     MatProgressSpinnerModule,
     MatFormFieldModule,

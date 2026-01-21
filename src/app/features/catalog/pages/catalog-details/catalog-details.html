@@ -1,0 +1,19 @@
+<div class="page" *ngIf="vm$ | async as item">
+  <a class="back" routerLink="/catalog">← Назад в каталог</a>
+
+  <mat-card>
+    <mat-card-title>{{ item.name }}</mat-card-title>
+
+    <mat-card-content>
+      <p><b>ID:</b> {{ item.id }}</p>
+      <p><b>Категория:</b> {{ item.category }}</p>
+      <p><b>Описание:</b> {{ item.description }}</p>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" routerLink="/catalog">
+        Ок
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
