@@ -16,6 +16,9 @@
   padding: 16px 0;
 }
 
+.row-click { cursor: pointer; }
+.row-click:hover { background: rgba(0,0,0,0.04); }
+
 .error {
   color: #b00020;
 }
@@ -23,3 +26,4 @@
 table {
   width: 100%;
 }
+

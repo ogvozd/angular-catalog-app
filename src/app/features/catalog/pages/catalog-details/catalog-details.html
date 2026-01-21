@@ -1,19 +1,32 @@
-<div class="page" *ngIf="vm$ | async as item">
-  <a class="back" routerLink="/catalog">← Назад в каталог</a>
+<ng-container *ngIf="vm$ | async as item; else notFound">
+  <div class="page">
+    <a class="back" routerLink="/catalog">← Назад в каталог</a>
 
-  <mat-card>
-    <mat-card-title>{{ item.name }}</mat-card-title>
+    <mat-card>
+      <mat-card-content>
+        <h2 style="margin: 0 0 12px 0;">{{ item.name }}</h2>
 
-    <mat-card-content>
-      <p><b>ID:</b> {{ item.id }}</p>
-      <p><b>Категория:</b> {{ item.category }}</p>
-      <p><b>Описание:</b> {{ item.description }}</p>
-    </mat-card-content>
+        <p><b>ID:</b> {{ item.id }}</p>
+        <p><b>Категория:</b> {{ item.category }}</p>
+        <p><b>Описание:</b> {{ item.description }}</p>
+      </mat-card-content>
 
-    <mat-card-actions>
-      <button mat-raised-button color="primary" routerLink="/catalog">
-        Ок
-      </button>
-    </mat-card-actions>
-  </mat-card>
-</div>
+      <mat-card-actions>
+        <button mat-raised-button routerLink="/catalog">Ок</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</ng-container>
+
+<ng-template #notFound>
+  <div class="page">
+    <a class="back" routerLink="/catalog">← Назад в каталог</a>
+
+    <div class="state">
+      <mat-progress-spinner diameter="28" mode="indeterminate"></mat-progress-spinner>
+      <span>Загрузка / проверка…</span>
+    </div>
+
+    <p class="error">Элемент не найден</p>
+  </div>
+</ng-template>
